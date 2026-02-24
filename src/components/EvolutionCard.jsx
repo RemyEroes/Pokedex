@@ -178,7 +178,8 @@ export default function EvolutionCard(props) {
         return (
             <img
                 className='pokemon-preevolution-img'
-                src={isChecked ? pokemon?.['image_shiny'] : pokemon?.['image']}
+                // src={isChecked ? pokemon?.['image_shiny'] : pokemon?.['image']}
+                src={isChecked ? `/pokemons/${pokemon?.['name']?.['en']?.toLowerCase()}_shiny.png` : `/pokemons/${pokemon?.['name']?.['en']?.toLowerCase()}.png`}
                 alt={'pokemon'}
             />
         );

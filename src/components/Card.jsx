@@ -274,12 +274,14 @@ export default function Card(props) {
                                     </div>
                                     <div className='img-pokemon-container'>
                                         <img className='fond-blanc-carte' src={fond_image_pokemon} alt="fond-blanc" />
-                                        <img className='img-pokemon-png' src={pokemon['image']} alt='png' />
+                                        {/* <img className='img-pokemon-png' src={pokemon['image']} alt='png' /> */}
+                                        <img className='img-pokemon-png' src={`/pokemons/${pokemon['name']['en'].toLowerCase()}.png`} alt='png' />
                                     </div>
 
                                     <div className='type-pokemon-container'>
                                         {pokemon_type.map((type, index) => (
-                                            <img key={type} className='type-image' src={pokemon_type_url[index]} alt="type" />
+                                            // <img key={type} className='type-image' src={pokemon_type_url[index]} alt="type" />
+                                            <img key={type} className='type-image' src={`/types/${type}.png`} alt="type" />
                                         ))}
                                     </div>
                                     <div className='gen-pokemon'>{pokemon_generation_little}</div>
