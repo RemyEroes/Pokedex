@@ -88,6 +88,12 @@ export default function OpenedCard(props) {
                 src={isChecked ? `/pokemons/${pokemon?.['name']?.['en']?.toLowerCase()}_shiny.png` : `/pokemons/${pokemon?.['name']?.['en']?.toLowerCase()}.png`}
                 alt={isChecked ? 'shiny_png' : 'png'}
                 onClick={handleCheckboxChange}
+                onError={(e) => {
+                    // Si l'image shiny échoue, on force l'affichage de l'image normale
+                    if (isChecked) {
+                        e.target.src = `/pokemons/${pokemon?.name?.en?.toLowerCase()}.png`;
+                    }
+                }}
             />
         );
     };
@@ -98,7 +104,7 @@ export default function OpenedCard(props) {
     var pokemon_type_name_ = [];
     var pokemon_type_url_ = [];
     var pokemon_num = int_to_hashtag(pokemon['id']);
-    var pokemon_generation =  t('GEN')+" " + pokemon['generation']
+    var pokemon_generation = t('GEN') + " " + pokemon['generation']
     var pokemon_preevolution = pokemon['evolvedFrom'];
     var pokemon_postevolution = pokemon['evolvesTo'];
 
@@ -296,7 +302,7 @@ export default function OpenedCard(props) {
         });
     });
 
-  
+
     const tiltProps = {};
 
     function render_BG_Images() {

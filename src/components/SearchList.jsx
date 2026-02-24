@@ -51,7 +51,8 @@ export default function SearchList() {
       {PokemonListValue.map((pokemon) => (
         <div ref={item_container} className='pokemon-item-container' key={pokemon.id} >
           <div className='pokemon-item' >
-            <img src={pokemon['image']} className="pokemon-img" alt="pokemon" />
+            {/* <img src={pokemon['image']} className="pokemon-img" alt="pokemon" /> */}
+            <img src={`/pokemons/${pokemon?.['name']?.['en']?.toLowerCase()}.png`} className="pokemon-img" alt="pokemon" />
             <p className='pokemon-name'>{translateNames(pokemon, language)}</p>
           </div>
         </div>
