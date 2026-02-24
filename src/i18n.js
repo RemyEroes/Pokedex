@@ -1,6 +1,10 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import translation_en from './translations/translate-en.json';
+import translation_fr from './translations/translate-fr.json';
+import translation_ja from './translations/translate-ja.json';
+import translation_zh from './translations/translate-zh.json';
 
 
 i18n
@@ -17,16 +21,16 @@ i18n
     fallbackLng: 'en',
     resources: {
       en: {
-        translation: require('../src/translations/translate-en.json')
+        translation: translation_en
       },
       fr: {
-        translation: require('../src/translations/translate-fr.json')
+        translation: translation_fr
       },
       ja: {
-        translation: require('../src/translations/translate-ja.json')
+        translation: translation_ja
       },
       zh: {
-        translation: require('../src/translations/translate-zh.json')
+        translation: translation_zh
       }
     },
   });

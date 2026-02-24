@@ -1,0 +1,15 @@
+services:
+  pokedex:
+    build: .
+    image: pokedex
+    container_name: pokedex
+    ports:
+      - "127.0.0.1:${APP_PORT}:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 100M
